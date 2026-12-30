@@ -6,6 +6,11 @@ import contestsRoutes from './contests.routes.js';
 import { ContestsService } from './contests.service.js';
 import { createContestsRepository } from './contests.repository.js';
 
+// Open contests must close today or later (WIB), so a fixed date would expire.
+const futureDeadline = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(Date.now() + 30 * 24 * 60 * 60 * 1000);
+
 test('contest routes keep role and capability guards', async (t) => {
   const app = Fastify();
   await app.register(jwt, { secret: 'test-secret-that-is-long-enough' });
@@ -34,7 +39,7 @@ test('contest routes keep role and capability guards', async (t) => {
       contest_name: 'Festival Public Contract',
       city: 'Yogyakarta',
       scope: 'west_java',
-      deadline: '2026-12-01',
+      deadline: futureDeadline,
       status: 'open',
       event_year: 2026,
       website_url: 'https://example.test/contest',

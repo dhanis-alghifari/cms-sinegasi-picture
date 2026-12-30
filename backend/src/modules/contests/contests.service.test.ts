@@ -5,6 +5,11 @@ import { contestErrorMessage } from './contests.helpers.js';
 import { ContestsService, ContestsServiceError } from './contests.service.js';
 import type { ContestRepository } from './contests.types.js';
 
+// Open contests must close today or later (WIB), so a fixed date would expire.
+const futureDeadline = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(Date.now() + 30 * 24 * 60 * 60 * 1000);
+
 test('contest service supports list, create, update, and submission in memory', async () => {
   const service = new ContestsService(createContestsRepository(null, { contests: [], submissions: [] }));
   const initial = await service.list({});
@@ -39,7 +44,7 @@ test('contest service normalizes the frontend contract without dropping legacy f
     nama_lomba: 'Festival Film Pelajar',
     kota: 'Yogyakarta',
     tingkat: 'nasional',
-    deadline: '2026-12-01',
+    deadline: futureDeadline,
     status: 'buka',
     tahun_event: 2026,
     website_url: 'https://example.test/contest',
@@ -49,7 +54,7 @@ test('contest service normalizes the frontend contract without dropping legacy f
   assert.equal(created.nama, 'Festival Film Pelajar');
   assert.equal(created.nama_lomba, 'Festival Film Pelajar');
   assert.equal(created.level, 'nasional');
-  assert.equal(created.tanggal, '2026-12-01');
+  assert.equal(created.tanggal, futureDeadline);
   assert.equal(created.status, 'progres');
   assert.equal(created.status_public, 'buka');
 
@@ -74,7 +79,7 @@ test('contest service allows a public event without a city', async () => {
   const created = await service.create({
     nama_lomba: 'Festival Tanpa Kota',
     tingkat: 'nasional',
-    deadline: '2026-12-01',
+    deadline: futureDeadline,
     status: 'buka',
     tahun_event: 2026,
   }, 'leader-1');
@@ -129,7 +134,7 @@ test('contest service maps PostgREST missing-column errors to a safe schema-unav
       nama_lomba: 'FFPJ',
       kota: 'Yogyakarta',
       tingkat: 'nasional',
-      deadline: '2026-12-01',
+      deadline: futureDeadline,
       status: 'buka',
       tahun_event: 2026,
     }, 'leader-1'),
