@@ -5,6 +5,10 @@ peminjaman peralatan, penilaian, perlombaan, agenda, publikasi, serta audit.
 Frontend menggunakan React dan TypeScript; API menggunakan Fastify dengan
 adapter Supabase/PostgreSQL dan penyimpanan gambar privat Cloudflare R2.
 
+![Demo Sinegasi Picture CMS: mencatat pemasukan kas, mencari peralatan, dan melihat daftar perlombaan](docs/media/sinegasi-demo.gif)
+
+_Direkam dari demo lokal dengan data contoh._
+
 Repository public ini adalah source code, **bukan akses ke data atau akun aplikasi**.
 Gunakan demo lokal atau infrastruktur milik sendiri. Alamat deployment development,
 akun operasional, dan credential tidak disediakan sebagai akses demo.
